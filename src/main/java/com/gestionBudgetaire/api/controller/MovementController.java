@@ -1,7 +1,5 @@
 package com.gestionBudgetaire.api.controller;
 
-import java.util.Optional;
-
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -12,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.gestionBudgetaire.api.model.Movement;
+import com.gestionBudgetaire.api.model.Project;
 import com.gestionBudgetaire.api.service.MovementService;
 import com.gestionBudgetaire.api.service.ProjectService;
 
@@ -33,26 +32,24 @@ public class MovementController {
 	}
 	
 	@GetMapping("/{id}")
-	public Optional<Movement> getMovementById(@PathVariable Integer id) {
-		return movementService.findMovementById(id);
+	public Movement getMovementById(@PathVariable Integer projectId, @PathVariable Integer id) {
+		return movementService.findMovementById(projectId, id);
 	}
 	
 	@DeleteMapping("/{id}")
-	public void deleteMovement(@PathVariable Integer id) {
-		movementService.deleteMovement(id);
+	public void deleteMovement(@PathVariable Integer projectId, @PathVariable Integer id) {
+		movementService.deleteMovement(projectId, id);
 	}
 	
-	@PostMapping("/movement")
+	@PostMapping
 	public Movement createMovement(@PathVariable Integer projectId, @RequestBody Movement movement) {
-		movement.setProject(projectService.findProjectById(projectId).get());
-		return movementService.saveMovement(movement);
+		Project project = projectService.findProjectById(projectId);
+		return movementService.createMovement(project, movement);
 	}
 	
-	@PutMapping("/movement/{id}")
+	@PutMapping("/{id}")
 	public Movement updateMovement(@PathVariable Integer projectId, @PathVariable Integer id, @RequestBody Movement movement) {
-		movement.setId(id);
-		movement.setProject(projectService.findProjectById(projectId).get());
-		return movementService.saveMovement(movement);
+		return movementService.updateMovement(projectId, id, movement);
 	}
 	
 }

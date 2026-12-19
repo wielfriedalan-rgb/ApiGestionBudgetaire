@@ -1,7 +1,5 @@
 package com.gestionBudgetaire.api.controller;
 
-import java.util.Optional;
-
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,19 +29,19 @@ public class ProjectController {
 	}
 	
 	@GetMapping("/{id}")
-	public Optional<Project> getProjectById(@PathVariable Integer id){
+	public Project getProjectById(@PathVariable Integer id){
 		return projectService.findProjectById(id);
 	}
 	
-	@PostMapping("/project")
+	@PostMapping
 	public Project createProject(@RequestBody Project project) {
 		return projectService.saveProject(project);
 	}
 	
-	@PutMapping("/project/{id}")
+	@PutMapping("/{id}")
 	public Project updateProject(@PathVariable Integer id, @RequestBody Project project) {
 		project.setId(id);
-		return projectService.saveProject(project);
+		return projectService.updateProject(id, project);
 	}
 	
 	@DeleteMapping("/{id}")

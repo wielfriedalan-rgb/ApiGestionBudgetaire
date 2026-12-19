@@ -1,10 +1,10 @@
 package com.gestionBudgetaire.api.service;
 
-import java.util.Optional;
-
 import org.springframework.stereotype.Service;
 
+import com.gestionBudgetaire.api.exception.ResourceNotFoundException;
 import com.gestionBudgetaire.api.model.Movement;
+import com.gestionBudgetaire.api.model.Project;
 import com.gestionBudgetaire.api.repository.MovementRepository;
 
 @Service
@@ -20,16 +20,36 @@ public class MovementService {
 		return movementRepository.findByProjectId(projectId);
 	}
 	
-	public Movement saveMovement(Movement movement) {
+	public Movement createMovement(Project project, Movement movement) {
+		movement.setProject(project);
 		return movementRepository.save(movement);
 	}
 	
-	public Optional<Movement> findMovementById(int id) {
-		return this.movementRepository.findById(id);
+	public Movement updateMovement(int projectId, int id, Movement movementDetails) {
+		Movement existing = findMovementById(projectId, id);
+		
+		if (movementDetails.getName() != null) existing.setName(movementDetails.getName());
+        if (movementDetails.getLibelle() != null) existing.setLibelle(movementDetails.getLibelle());
+        if (movementDetails.getMontant() != 0) existing.setMontant(movementDetails.getMontant());
+        if (movementDetails.getType() != null) existing.setType(movementDetails.getType());
+        if (movementDetails.getDate() != null) existing.setDate(movementDetails.getDate());
+        if (movementDetails.getDescription() != null) existing.setDescription(movementDetails.getDescription());
+		
+		return movementRepository.save(existing);
 	}
 	
-	public void deleteMovement(int id) {
-		movementRepository.deleteById(id);
+	public Movement findMovementById(int projectId, int id) {
+		Movement movement = movementRepository.findById(id)
+				.orElseThrow(() -> new ResourceNotFoundException("Movement introuvable id=" + id));
+		if(movement.getProject().getId() != projectId) {
+			throw new ResourceNotFoundException("Aucun Movement " + id + " pour le projet " + projectId);
+		}
+		return movement;
+	}
+	
+	public void deleteMovement(int projectId, int id) {
+		Movement movement = findMovementById(projectId, id);
+		movementRepository.delete(movement);
 	}
 	
 }
