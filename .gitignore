@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### file for connexion DB data ###
+secret.properties
