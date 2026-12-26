@@ -35,16 +35,16 @@ public class ProjectService {
 	}
 	
 	public Project updateProject(int id, Project projectDetails) {
-		Project existingProject = findProjectById(id);
+		Project project = findProjectById(id);
 		
-		if(projectDetails.getName() != null) existingProject.setName(projectDetails.getName());
-		if(projectDetails.getDescription() != null) existingProject.setDescription(projectDetails.getDescription());
-		if(projectDetails.getBudget() != 0) existingProject.setBudget(projectDetails.getBudget());
-		if(projectDetails.getStartDate() != null) existingProject.setStartDate(projectDetails.getStartDate());
-		if(projectDetails.getEndDate() != null) existingProject.setEndDate(projectDetails.getEndDate());
-		if(projectDetails.getStatut() != null) existingProject.setStatut(projectDetails.getStatut());
+		if(projectDetails.getName() != null) project.setName(projectDetails.getName());
+		if(projectDetails.getDescription() != null) project.setDescription(projectDetails.getDescription());
+		if(projectDetails.getBudget() != 0) project.setBudget(projectDetails.getBudget());
+		if(projectDetails.getStartDate() != null) project.setStartDate(projectDetails.getStartDate());
+		if(projectDetails.getEndDate() != null) project.setEndDate(projectDetails.getEndDate());
+		if(projectDetails.getStatut() != null) project.setStatut(projectDetails.getStatut());
 		
-		return projectRepository.save(existingProject);
+		return projectRepository.save(project);
 	}
 	
 	public Iterable<Project> findAllProject() {

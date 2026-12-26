@@ -26,16 +26,16 @@ public class MovementService {
 	}
 	
 	public Movement updateMovement(int projectId, int id, Movement movementDetails) {
-		Movement existing = findMovementById(projectId, id);
+		Movement movement = findMovementById(projectId, id);
 		
-		if (movementDetails.getName() != null) existing.setName(movementDetails.getName());
-        if (movementDetails.getLibelle() != null) existing.setLibelle(movementDetails.getLibelle());
-        if (movementDetails.getMontant() != 0) existing.setMontant(movementDetails.getMontant());
-        if (movementDetails.getType() != null) existing.setType(movementDetails.getType());
-        if (movementDetails.getDate() != null) existing.setDate(movementDetails.getDate());
-        if (movementDetails.getDescription() != null) existing.setDescription(movementDetails.getDescription());
+		if (movementDetails.getName() != null) movement.setName(movementDetails.getName());
+        if (movementDetails.getLibelle() != null) movement.setLibelle(movementDetails.getLibelle());
+        if (movementDetails.getMontant() != 0) movement.setMontant(movementDetails.getMontant());
+        if (movementDetails.getType() != null) movement.setType(movementDetails.getType());
+        if (movementDetails.getDate() != null) movement.setDate(movementDetails.getDate());
+        if (movementDetails.getDescription() != null) movement.setDescription(movementDetails.getDescription());
 		
-		return movementRepository.save(existing);
+		return movementRepository.save(movement);
 	}
 	
 	public Movement findMovementById(int projectId, int id) {
